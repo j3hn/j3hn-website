@@ -1,0 +1,43 @@
+---
+import type { Post } from '../utils/posts';
+import { postUrl } from '../utils/slug';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate } = post.data;
+const dateStr = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article>
+  <h2><a href={postUrl(post.id)}>{title}</a></h2>
+  <time datetime={pubDate.toISOString()}>{dateStr}</time>
+  <p>{description}</p>
+</article>
+
+<style>
+  article {
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.25rem;
+  }
+
+  time {
+    font-size: 0.875rem;
+    color: #777;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: #444;
+  }
+</style>
